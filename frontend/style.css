@@ -1,7 +1,6 @@
 /* =========================================
    1. RESET DAN PENGATURAN DASAR
 ========================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -44,7 +43,6 @@ img {
 button {
     font-family: inherit;
 }
-
 
 /* =========================================
    2. HEADER DAN NAVBAR
@@ -155,7 +153,6 @@ button {
     background-color: var(--dark);
 }
 
-
 /* =========================================
    3. HERO SECTION
 ========================================= */
@@ -252,7 +249,6 @@ button {
     height: 100%;
     object-fit: cover;
 }
-
 
 /* =========================================
    4. SECTION UMUM
@@ -355,7 +351,6 @@ button {
     color: var(--secondary);
 }
 
-
 /* =========================================
    6. PENGUMUMAN TERBARU
 ========================================= */
@@ -429,7 +424,6 @@ button {
     color: var(--secondary);
 }
 
-
 /* =========================================
    7. OPEN RECRUITMENT BANNER
 ========================================= */
@@ -480,7 +474,6 @@ button {
 .btn-yellow:hover {
     background-color: #f0cc00;
 }
-
 
 /* =========================================
    8. FOOTER
@@ -539,7 +532,6 @@ button {
     color: #b7d0cf;
 }
 
-
 /* =========================================
    9. KOMPONEN UMUM UNTUK HALAMAN LAIN
 ========================================= */
@@ -566,7 +558,6 @@ button {
     color: #d8eeee;
 }
 
-
 /* Card umum */
 
 .card {
@@ -575,7 +566,6 @@ button {
     border-radius: 12px;
     padding: 20px;
 }
-
 
 /* Tombol umum */
 
@@ -594,7 +584,6 @@ button {
 .btn:hover {
     background-color: var(--dark);
 }
-
 
 /* Form umum */
 
@@ -631,7 +620,6 @@ button {
     min-height: 120px;
     resize: vertical;
 }
-
 
 /* =========================================
    10. RESPONSIVE TABLET
@@ -677,7 +665,6 @@ button {
     }
 
 }
-
 
 /* =========================================
    11. RESPONSIVE HANDPHONE
@@ -812,7 +799,6 @@ button {
 
 }
 
-
 /* =========================================
    12. HALAMAN TENTANG BEMP
 ========================================= */
@@ -860,7 +846,6 @@ button {
     color: #526565;
     text-align: justify;
 }
-
 
 /* VISI DAN MISI */
 
@@ -918,7 +903,6 @@ button {
     color: #526565;
     line-height: 1.9;
 }
-
 
 /* STRUKTUR ORGANISASI */
 
@@ -986,7 +970,6 @@ button {
     color: var(--gray);
 }
 
-
 /* RESPONSIVE TENTANG BEMP */
 
 @media screen and (max-width: 900px) {
@@ -1040,7 +1023,6 @@ button {
 
 }
 
-
 /* =========================================
    13. HALAMAN PROGRAM KERJA
 ========================================= */
@@ -1050,7 +1032,6 @@ button {
     background-color: #f8fbfb;
     min-height: 450px;
 }
-
 
 /* FILTER KATEGORI */
 
@@ -1086,7 +1067,6 @@ button {
     border-color: var(--primary);
 }
 
-
 /* CONTAINER PROGRAM */
 
 .work-container {
@@ -1094,7 +1074,6 @@ button {
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
 }
-
 
 /* CARD PROGRAM */
 
@@ -1110,7 +1089,6 @@ button {
     transform: translateY(-5px);
     box-shadow: 0 5px 18px rgba(0, 75, 73, 0.10);
 }
-
 
 /* GAMBAR PROGRAM */
 
@@ -1131,7 +1109,6 @@ button {
 .work-card:hover .work-image img {
     transform: scale(1.04);
 }
-
 
 /* INFORMASI PROGRAM */
 
@@ -1166,7 +1143,6 @@ button {
     color: var(--secondary);
 }
 
-
 /* RESPONSIVE TABLET */
 
 @media screen and (max-width: 900px) {
@@ -1176,7 +1152,6 @@ button {
     }
 
 }
-
 
 /* RESPONSIVE HANDPHONE */
 
@@ -1210,7 +1185,6 @@ button {
     }
 
 }
-
 
 /* =========================================
    14. HALAMAN PENGUMUMAN
@@ -1267,7 +1241,6 @@ button {
     gap: 18px;
 }
 
-
 /* CARD PENGUMUMAN */
 
 .announcement-item {
@@ -1286,7 +1259,6 @@ button {
     box-shadow: 0 5px 18px rgba(0, 75, 73, 0.08);
 }
 
-
 /* GAMBAR PENGUMUMAN */
 
 .announcement-item-image {
@@ -1304,7 +1276,6 @@ button {
     object-fit: cover;
 }
 
-
 /* KONTEN PENGUMUMAN */
 
 .announcement-item-content {
@@ -1318,7 +1289,6 @@ button {
     gap: 12px;
     margin-bottom: 9px;
 }
-
 
 /* LABEL KATEGORI */
 
@@ -1345,14 +1315,12 @@ button {
     color: #25844d;
 }
 
-
 /* TANGGAL */
 
 .announcement-date {
     font-size: 10px;
     color: var(--gray);
 }
-
 
 /* JUDUL DAN DESKRIPSI */
 
@@ -1370,7 +1338,6 @@ button {
     margin-bottom: 10px;
 }
 
-
 /* LINK BACA SELENGKAPNYA */
 
 .announcement-read-more {
@@ -1384,7 +1351,6 @@ button {
 .announcement-read-more:hover {
     color: var(--secondary);
 }
-
 
 /* RESPONSIVE TABLET */
 
@@ -1401,9 +1367,7 @@ button {
 
 }
 
-
 /* RESPONSIVE HANDPHONE */
-
 @media screen and (max-width: 600px) {
 
     .announcement-page {
@@ -1440,7 +1404,6 @@ button {
     }
 
 }
-
 
 /* =========================================
    15. HALAMAN KRITIK DAN SARAN
@@ -1480,7 +1443,6 @@ button {
     max-width: 420px;
 }
 
-
 /* CONTAINER FORM */
 
 .feedback-form-container {
@@ -1490,7 +1452,6 @@ button {
 .feedback-form-container form {
     width: 100%;
 }
-
 
 /* GROUP FORM */
 
@@ -1510,7 +1471,6 @@ button {
 .form-group label span {
     color: #e74c3c;
 }
-
 
 /* INPUT DAN SELECT */
 
@@ -1552,7 +1512,6 @@ button {
     box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.08);
 }
 
-
 /* TOMBOL KIRIM */
 
 .feedback-submit {
@@ -1579,7 +1538,6 @@ button {
     transform: translateY(-2px);
 }
 
-
 /* RESPONSIVE TABLET */
 
 @media screen and (max-width: 900px) {
@@ -1597,7 +1555,6 @@ button {
     }
 
 }
-
 
 /* RESPONSIVE HANDPHONE */
 
@@ -1634,7 +1591,6 @@ button {
 
 }
 
-
 /* =========================================
    16. HALAMAN DANUS
 ========================================= */
@@ -1645,7 +1601,6 @@ button {
     min-height: 550px;
 }
 
-
 /* TOOLBAR DANUS */
 
 .danus-toolbar {
@@ -1655,7 +1610,6 @@ button {
     gap: 20px;
     margin-bottom: 22px;
 }
-
 
 /* FILTER KATEGORI */
 
@@ -1689,7 +1643,6 @@ button {
     border-color: var(--primary);
 }
 
-
 /* SEARCH PRODUK */
 
 .danus-search {
@@ -1722,7 +1675,6 @@ button {
     color: #a0aaaa;
 }
 
-
 /* GRID PRODUK */
 
 .danus-container {
@@ -1730,7 +1682,6 @@ button {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px 15px;
 }
-
 
 /* CARD PRODUK */
 
@@ -1746,7 +1697,6 @@ button {
     transform: translateY(-4px);
     box-shadow: 0 5px 15px rgba(0, 75, 73, 0.10);
 }
-
 
 /* GAMBAR PRODUK */
 
@@ -1768,7 +1718,6 @@ button {
     transform: scale(1.04);
 }
 
-
 /* INFORMASI PRODUK */
 
 .danus-info {
@@ -1789,7 +1738,6 @@ button {
     margin-bottom: 9px;
 }
 
-
 /* TOMBOL TAMBAH */
 
 .btn-add-product {
@@ -1809,7 +1757,6 @@ button {
     background-color: var(--secondary);
     transform: translateY(-2px);
 }
-
 
 /* KERANJANG */
 
@@ -1844,7 +1791,6 @@ button {
     font-weight: 700;
 }
 
-
 /* TOMBOL CHECKOUT */
 
 .btn-checkout {
@@ -1865,7 +1811,6 @@ button {
     transform: translateY(-2px);
 }
 
-
 /* RESPONSIVE TABLET */
 
 @media screen and (max-width: 900px) {
@@ -1883,7 +1828,6 @@ button {
     }
 
 }
-
 
 /* RESPONSIVE HANDPHONE */
 
@@ -1950,7 +1894,6 @@ button {
 
 }
 
-
 /* =========================================
    17. HALAMAN KALENDER
 ========================================= */
@@ -1960,7 +1903,6 @@ button {
     background-color: #f8fbfb;
     min-height: 500px;
 }
-
 
 /* SAPAAN PENGGUNA */
 
@@ -1996,7 +1938,6 @@ button {
     line-height: 1.8;
 }
 
-
 /* JUDUL BAGIAN */
 
 .calendar-content {
@@ -2019,7 +1960,6 @@ button {
     font-size: 11px;
 }
 
-
 /* GRID KARTU INFORMASI */
 
 .calendar-stat-container {
@@ -2027,7 +1967,6 @@ button {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
-
 
 /* KARTU STATISTIK */
 
@@ -2046,7 +1985,6 @@ button {
     transform: translateY(-4px);
     box-shadow: 0 5px 18px rgba(0, 75, 73, 0.08);
 }
-
 
 /* IKON KARTU */
 
@@ -2073,7 +2011,6 @@ button {
     background-color: #fff1dc;
 }
 
-
 /* INFORMASI KARTU */
 
 .calendar-stat-info h3 {
@@ -2099,7 +2036,6 @@ button {
 .calendar-stat-info a:hover {
     color: var(--secondary);
 }
-
 
 /* DETAIL INFORMASI */
 
@@ -2134,7 +2070,6 @@ button {
     font-weight: 600;
 }
 
-
 /* ITEM KEGIATAN */
 
 .calendar-detail-item {
@@ -2148,7 +2083,6 @@ button {
 .calendar-detail-item:last-child {
     border-bottom: none;
 }
-
 
 /* TANGGAL RAPAT */
 
@@ -2174,7 +2108,6 @@ button {
     font-size: 10px;
 }
 
-
 /* INFORMASI KEGIATAN */
 
 .calendar-event-info h3 {
@@ -2189,7 +2122,6 @@ button {
     font-size: 10px;
     line-height: 1.7;
 }
-
 
 /* INFORMASI KAS */
 
@@ -2213,7 +2145,6 @@ button {
     color: var(--gray);
 }
 
-
 /* INFORMASI ANGGOTA */
 
 .calendar-member-info {
@@ -2232,7 +2163,6 @@ button {
     line-height: 1.8;
 }
 
-
 /* RESPONSIVE TABLET */
 
 @media screen and (max-width: 900px) {
@@ -2246,7 +2176,6 @@ button {
     }
 
 }
-
 
 /* RESPONSIVE HANDPHONE */
 
@@ -2295,7 +2224,6 @@ button {
 
 }
 
-
 /* =========================================
    18. HALAMAN LOGIN
 ========================================= */
@@ -2306,7 +2234,6 @@ button {
     min-height: 465px;
     background-color: #ffffff;
 }
-
 
 /* BAGIAN KIRI: FOTO KAMPUS */
 
@@ -2335,7 +2262,6 @@ button {
     );
 }
 
-
 /* BAGIAN KANAN: FORM LOGIN */
 
 .login-form-area {
@@ -2345,7 +2271,6 @@ button {
     padding: 35px;
     background-color: #ffffff;
 }
-
 
 /* CARD LOGIN */
 
@@ -2361,7 +2286,6 @@ button {
     border-radius: 16px;
     box-shadow: 0 8px 25px rgba(0, 75, 73, 0.12);
 }
-
 
 /* JUDUL LOGIN */
 
@@ -2383,7 +2307,6 @@ button {
     line-height: 1.8;
 }
 
-
 /* GROUP FORM */
 
 .login-form-group {
@@ -2397,7 +2320,6 @@ button {
     font-weight: 600;
     margin-bottom: 8px;
 }
-
 
 /* INPUT LOGIN */
 
@@ -2437,7 +2359,6 @@ button {
     color: #a0aaaa;
 }
 
-
 /* TOMBOL LIHAT PASSWORD */
 
 .toggle-password {
@@ -2448,7 +2369,6 @@ button {
     cursor: pointer;
     padding: 3px;
 }
-
 
 /* TOMBOL LOGIN */
 
@@ -2473,9 +2393,7 @@ button {
     transform: translateY(-2px);
 }
 
-
 /* LUPA PASSWORD */
-
 .forgot-password {
     text-align: center;
     margin-top: 15px;
@@ -2492,18 +2410,14 @@ button {
     text-decoration: underline;
 }
 
-
 /* TOMBOL LOGIN HEADER AKTIF */
-
 .header-buttons .btn-login.active {
     background-color: #e5f3f2;
     color: var(--primary);
     border-color: var(--primary);
 }
 
-
 /* RESPONSIVE TABLET */
-
 @media screen and (max-width: 900px) {
 
     .login-section {
@@ -2519,7 +2433,6 @@ button {
     }
 
 }
-
 
 /* RESPONSIVE HANDPHONE */
 
