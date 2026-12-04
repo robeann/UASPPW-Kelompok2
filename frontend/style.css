@@ -4842,3 +4842,72 @@ body.staf-page {
         flex: 0 0 270px;
     }
 }
+
+/* STYLE ADMIN
+
+/* Judul grup di sidebar (SEKRETARIS, BENDAHARA, ADMIN): jarak antar grup */
+.admin-sidebar-title {
+    margin-top: 16px;
+}
+
+/* Tombol di kolom Aksi (Edit/Hapus, Reset/Nonaktif) berdampingan */
+.admin-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* Kotak foto kecil di tabel Kelola Program Kerja */
+.admin-foto {
+    display: block;
+    width: 33px;
+    height: 23px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #d6ecec, #a6d3d3);
+}
+
+/* Form dua kolom (Form Pengumuman dan Kelola Profil BEMP) */
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+}
+
+.admin-form-full {
+    grid-column: 1 / -1;
+}
+
+.admin-textarea {
+    min-height: 74px;
+    resize: vertical;
+}
+
+/* Tombol Batal dan Simpan rata kanan */
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* STYLE SEKRETARIS
+   
+
+/* Judul grup "SEKRETARIS" di sidebar: jarak dari grup UMUM */
+.sekretaris-sidebar-title {
+    margin-top: 16px;
+}
+
+/* Tombol Edit dan Hapus berdampingan di kolom Aksi */
+.sekretaris-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* Kotak foto kecil di tabel Kelola Struktur */
+.sekretaris-foto {
+    display: block;
+    width: 33px;
+    height: 23px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #d6ecec, #a6d3d3);
+}
