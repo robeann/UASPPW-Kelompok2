@@ -5642,3 +5642,845 @@ body {
     .organization-container { grid-template-columns: 1fr; }
     .footer-container { column-gap: 10px; }
 }
+
+
+/* =========================================
+   22. HALAMAN OPEN RECRUITMENT
+========================================= */
+
+.recruitment-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* HERO SECTION */
+
+.recruitment-hero {
+    width: 100%;
+    padding: 55px 7%;
+    background: linear-gradient(120deg, #006b68, #078c8b);
+}
+
+.recruitment-hero-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.recruitment-hero-content {
+    color: #ffffff;
+}
+
+.recruitment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    margin-bottom: 20px;
+    background: #d9f5e9;
+    color: #087c5a;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #20a477;
+    border-radius: 50%;
+}
+
+.recruitment-hero-content h1 {
+    max-width: 600px;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 38px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+.recruitment-hero-content h1 span {
+    display: block;
+}
+
+.recruitment-hero-content > p {
+    max-width: 520px;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.recruitment-period {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 25px;
+}
+
+.recruitment-period span {
+    color: #ffe66d;
+    font-size: 13px;
+}
+
+.recruitment-period strong {
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.btn-recruitment-apply {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 20px;
+    background: #ffdf35;
+    color: #075e5b;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-recruitment-apply:hover {
+    background: #ffffff;
+    transform: translateY(-3px);
+}
+
+.btn-recruitment-apply span {
+    font-size: 18px;
+}
+
+.recruitment-hero-image {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    background: #d8eeee;
+    border-radius: 18px;
+}
+
+.recruitment-hero-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* PERSYARATAN DAN ALUR PENDAFTARAN */
+
+.recruitment-info {
+    padding: 55px 7%;
+    background: #ffffff;
+}
+
+.recruitment-info-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.recruitment-info-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e1ebeb;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0, 70, 68, 0.04);
+}
+
+.recruitment-info-card h2 {
+    margin-bottom: 22px;
+    color: #006b68;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.recruitment-requirements,
+.recruitment-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    list-style: none;
+}
+
+.recruitment-requirements li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #344b4b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.requirement-check {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dff5eb;
+    color: #15966b;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.recruitment-steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #344b4b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #006b68;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* INFORMASI DIVISI */
+
+.recruitment-divisions {
+    padding: 55px 7%;
+    background: #f2f7f7;
+}
+
+.recruitment-divisions-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.recruitment-section-heading {
+    margin-bottom: 25px;
+}
+
+.recruitment-section-heading h2 {
+    margin-bottom: 8px;
+    color: #173c3b;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.recruitment-section-heading p {
+    color: #718181;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.recruitment-division-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.recruitment-division-card {
+    padding: 22px 18px;
+    background: #ffffff;
+    border: 1px solid #e1ebeb;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 70, 68, 0.03);
+    transition: 0.3s ease;
+}
+
+.recruitment-division-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 70, 68, 0.08);
+}
+
+.recruitment-division-card h3 {
+    margin-bottom: 12px;
+    color: #174443;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.recruitment-division-card p {
+    min-height: 65px;
+    margin-bottom: 12px;
+    color: #718181;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.recruitment-division-card a {
+    display: inline-block;
+    color: #006b68;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recruitment-division-card a:hover {
+    color: #078c8b;
+    text-decoration: underline;
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1000px) {
+
+    .recruitment-hero-container {
+        gap: 30px;
+    }
+
+    .recruitment-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .recruitment-hero-image {
+        height: 280px;
+    }
+
+    .recruitment-division-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* RESPONSIVE HP */
+
+@media (max-width: 700px) {
+
+    .recruitment-hero {
+        padding: 45px 6%;
+    }
+
+    .recruitment-hero-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .recruitment-hero-content h1 {
+        font-size: 29px;
+    }
+
+    .recruitment-hero-content > p {
+        font-size: 14px;
+    }
+
+    .recruitment-hero-image {
+        height: 250px;
+    }
+
+    .recruitment-info {
+        padding: 40px 6%;
+    }
+
+    .recruitment-info-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .recruitment-info-card {
+        padding: 23px 20px;
+    }
+
+    .recruitment-info-card h2 {
+        font-size: 19px;
+    }
+
+    .recruitment-divisions {
+        padding: 40px 6%;
+    }
+
+    .recruitment-section-heading h2 {
+        font-size: 22px;
+    }
+
+    .recruitment-division-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .recruitment-division-card {
+        padding: 18px 15px;
+    }
+
+}
+
+
+/* RESPONSIVE HP KECIL */
+
+@media (max-width: 400px) {
+
+    .recruitment-hero-content h1 {
+        font-size: 25px;
+    }
+
+    .recruitment-hero-image {
+        height: 210px;
+    }
+
+    .recruitment-info-card {
+        padding: 20px 16px;
+    }
+
+    .recruitment-requirements li,
+    .recruitment-steps li {
+        font-size: 13px;
+    }
+
+    .recruitment-division-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recruitment-division-card p {
+        min-height: auto;
+    }
+
+}
+
+
+/* =========================================
+   23. HALAMAN FORMULIR PENDAFTARAN
+========================================= */
+
+/* BANNER */
+
+.registration-banner {
+    padding: 48px 7%;
+    background: linear-gradient(120deg, #006b68, #078c8b);
+}
+
+.registration-banner-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.registration-banner h1 {
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.registration-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 13px;
+}
+
+.registration-breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.registration-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* AREA FORMULIR */
+
+.registration-page {
+    padding: 55px 7%;
+    background: #f2f7f7;
+}
+
+.registration-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.registration-card {
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e0eaea;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 70, 68, 0.04);
+}
+
+
+/* INDIKATOR TAHAP */
+
+.registration-progress {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 25px;
+}
+
+.progress-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.progress-step span {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d7e3e3;
+    border-radius: 50%;
+    color: #718181;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.progress-step p {
+    color: #718181;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.progress-step.active span {
+    background: #006b68;
+    border-color: #006b68;
+    color: #ffffff;
+}
+
+.progress-step.active p {
+    color: #006b68;
+    font-weight: 700;
+}
+
+
+/* INFORMASI FORM */
+
+.registration-notice {
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    background: #e3f3f3;
+    color: #17615f;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* GRID FORM */
+
+.registration-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 18px;
+}
+
+.registration-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.registration-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.registration-field label {
+    margin-bottom: 9px;
+    color: #253d3d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.registration-field label span {
+    color: #e05252;
+}
+
+.registration-field label small {
+    color: #829292;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.registration-field input,
+.registration-field select,
+.registration-field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d8e4e4;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #263f3f;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.registration-field input,
+.registration-field select {
+    min-height: 43px;
+}
+
+.registration-field input::placeholder,
+.registration-field textarea::placeholder {
+    color: #9aabab;
+}
+
+.registration-field select {
+    cursor: pointer;
+}
+
+.registration-field textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.registration-field input:focus,
+.registration-field select:focus,
+.registration-field textarea:focus {
+    border-color: #078c8b;
+    box-shadow: 0 0 0 3px rgba(7, 140, 139, 0.1);
+}
+
+
+/* UPLOAD DOKUMEN */
+
+.registration-upload {
+    padding: 22px;
+    background: #f3f8f8;
+    border: 1px solid #dce8e8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.registration-upload h3 {
+    margin-bottom: 7px;
+    color: #006b68;
+    font-size: 15px;
+}
+
+.registration-upload > p {
+    margin-bottom: 20px;
+    color: #849494;
+    font-size: 12px;
+}
+
+.registration-file-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    text-align: left;
+}
+
+.registration-file-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.registration-file-item label {
+    color: #344b4b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.registration-file-item input {
+    width: 100%;
+    padding: 9px;
+    background: #ffffff;
+    border: 1px solid #d8e4e4;
+    border-radius: 8px;
+    font-size: 11px;
+}
+
+
+/* PESAN VALIDASI */
+
+.registration-message {
+    display: none;
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.registration-message.error {
+    display: block;
+    background: #fff0f0;
+    color: #c03939;
+}
+
+.registration-message.success {
+    display: block;
+    background: #e5f6ed;
+    color: #167a50;
+}
+
+
+/* TOMBOL FORM */
+
+.registration-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-registration-cancel,
+.btn-registration-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-registration-cancel {
+    background: #ffffff;
+    border: 1px solid #078c8b;
+    color: #006b68;
+}
+
+.btn-registration-cancel:hover {
+    background: #edf8f8;
+}
+
+.btn-registration-submit {
+    background: #006b68;
+    border: 1px solid #006b68;
+    color: #ffffff;
+}
+
+.btn-registration-submit:hover {
+    background: #078c8b;
+    border-color: #078c8b;
+    transform: translateY(-2px);
+}
+
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 800px) {
+
+    .registration-banner h1 {
+        font-size: 29px;
+    }
+
+    .registration-card {
+        padding: 28px;
+    }
+
+    .registration-progress {
+        gap: 18px;
+    }
+
+}
+
+
+/* RESPONSIVE HP */
+
+@media (max-width: 600px) {
+
+    .registration-banner {
+        padding: 38px 6%;
+    }
+
+    .registration-banner h1 {
+        font-size: 24px;
+    }
+
+    .registration-page {
+        padding: 35px 5%;
+    }
+
+    .registration-card {
+        padding: 22px 17px;
+        border-radius: 13px;
+    }
+
+    .registration-progress {
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .progress-step {
+        gap: 6px;
+    }
+
+    .progress-step span {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+    }
+
+    .progress-step p {
+        font-size: 10px;
+    }
+
+    .registration-notice {
+        font-size: 12px;
+    }
+
+    .registration-form-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .registration-field.full-width {
+        grid-column: auto;
+    }
+
+    .registration-file-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .btn-registration-cancel,
+    .btn-registration-submit {
+        width: 100%;
+    }
+
+}
+
+
+/* RESPONSIVE HP KECIL */
+
+@media (max-width: 380px) {
+
+    .registration-banner h1 {
+        font-size: 21px;
+    }
+
+    .registration-card {
+        padding: 18px 13px;
+    }
+
+    .progress-step p {
+        font-size: 9px;
+    }
+
+    .registration-upload {
+        padding: 17px 12px;
+    }
+
+}
