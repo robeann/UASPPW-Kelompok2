@@ -5,37 +5,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keranjang & Checkout - BEMP Ilmu Komputer</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="checkout-page">
+<body class="checkout-page danusan">
 
     <!-- HEADER -->
-    <header class="checkout-header">
-        <div class="checkout-brand">
-            <img src="assets/logo/image.png" alt="Logo BEMP">
-            <div>
+    <header class="header">
+        <div class="header-brand">
+            <img src="https://drive.google.com/thumbnail?id=1KoHipPfAswuqT0o_IFSUOmv4BID8knlg&sz=w1000" alt="Logo BEMP Ilmu Komputer">
+            <div class="brand-text">
                 <span>Badan Eksekutif Mahasiswa Program Studi</span>
                 <h2>Ilmu Komputer</h2>
             </div>
         </div>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tentang.html">Tentang BEMP</a></li>
+                <li><a href="program-kerja.html">Program Kerja</a></li>
+                <li><a href="pengumuman.html">Pengumuman</a></li>
+                <li><a href="kritik-saran.html">Kritik & Saran</a></li>
+                <li><a href="danus.html" class="active">Danus</a></li>
+                <li><a href="kalender.html">Kalender</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-buttons">
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="open-recruitment.html" class="btn-recruitment">Open Recruitment</a>
+        </div>
     </header>
 
-    <!-- NAVBAR -->
-    <nav class="checkout-navbar">
-        <div class="checkout-nav-links">
-            <a href="index.html">Beranda</a>
-            <a href="tentang.html">Tentang BEMP</a>
-            <a href="program-kerja.html">Program Kerja</a>
-            <a href="pengumuman.html">Pengumuman</a>
-            <a href="kritik-saran.html">Kritik & Saran</a>
-            <a href="danus.html" class="active">Danus</a>
-        </div>
-
-        <div class="checkout-nav-actions">
-            <a href="login.html" class="login-btn">Login</a>
-            <a href="#" class="recruitment-btn">Open Recruitment</a>
-        </div>
-    </nav>
 
     <!-- HERO -->
     <section class="checkout-hero">
@@ -282,37 +287,51 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="checkout-footer">
-        <div class="footer-about">
-            <h3>BEMP Ilmu Komputer</h3>
-            <p>
-                Badan Eksekutif Mahasiswa Program Studi Ilmu Komputer,
-                Universitas Negeri Jakarta. Bersama membangun,
-                bergerak untuk berdampak.
-            </p>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2>BEMP Ilmu Komputer</h2>
+                <p>
+                    Badan Eksekutif Mahasiswa Program Studi Ilmu Komputer,
+                    Universitas Negeri Jakarta. Bersama membangun,
+                    bergerak untuk berdampak.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Navigasi Cepat</h3>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="tentang.html">Tentang BEMP</a></li>
+                    <li><a href="program-kerja.html">Program Kerja</a></li>
+                    <li><a href="pengumuman.html">Pengumuman</a></li>
+                    <li><a href="danus.html">Danus</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Ikuti Kami</h3>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Kontak Kami</h3>
+                <ul>
+                    <li><a href="mailto:bemp.ilkom@unj.ac.id">bemp.ilkom@unj.ac.id</a></li>
+                    <li>Gedung Dewi Sartika, UNJ</li>
+                    <li>Rawamangun, Jakarta Timur</li>
+                </ul>
+            </div>
+
         </div>
 
-        <div class="footer-column">
-            <h4>Navigasi Cepat</h4>
-            <a href="index.html">Beranda</a>
-            <a href="tentang.html">Tentang BEMP</a>
-            <a href="program-kerja.html">Program Kerja</a>
-            <a href="pengumuman.html">Pengumuman</a>
-            <a href="danus.html">Danus</a>
-        </div>
-
-        <div class="footer-column">
-            <h4>Ikuti Kami</h4>
-            <a href="#">Instagram</a>
-            <a href="#">TikTok</a>
-            <a href="#">YouTube</a>
-        </div>
-
-        <div class="footer-column">
-            <h4>Kontak Kami</h4>
-            <p>bemp.ilkom@unj.ac.id</p>
-            <p>Gedung Dewi Sartika, UNJ</p>
-            <p>Rawamangun, Jakarta Timur</p>
+        <div class="footer-bottom">
+            &copy; 2026 BEMP Ilmu Komputer. All Rights Reserved.
         </div>
     </footer>
 
