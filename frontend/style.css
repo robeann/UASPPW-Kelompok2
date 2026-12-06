@@ -5520,26 +5520,8 @@ body {
    open-recruitment.html & formulir-pendaftaran.html
 ========================================================= */
 
-/* Header & footer */
+/* Header */
 .header .btn-recruitment.active { background-color: var(--dark); }
-
-.footer-about h3 {
-    margin-bottom: 8px;
-    color: var(--yellow);
-    font-size: 17px;
-}
-
-.footer-column a,
-.footer-column p {
-    display: block;
-    margin-bottom: 6px;
-    color: #c3d8d7;
-    font-size: 11px;
-    line-height: 1.8;
-    transition: color 0.2s;
-}
-
-.footer-column a:hover { color: var(--yellow); }
 
 /* Hero & banner (gradien sama dengan .hero) */
 .recruitment-hero,
@@ -6104,11 +6086,6 @@ body {
 
 /* Desktop */
 @media (min-width: 761px) {
-    .footer-about h3 { font-size: 18px; }
-
-    .footer-column a,
-    .footer-column p { font-size: 13px; }
-
     .recruitment-status { font-size: 12px; }
     .recruitment-hero-content h1 { font-size: 34px; }
     .recruitment-hero-content > p { font-size: 14px; }
