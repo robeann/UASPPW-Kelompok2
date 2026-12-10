@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('dicatat_oleh');
             $table->date('tanggal');
             $table->enum('jenis', ['MASUK', 'KELUAR']);
-            $table->string('keterangan', 255);
+            $table->string('keterangan', 255)->nullable();
             $table->decimal('jumlah', 14, 2);
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();

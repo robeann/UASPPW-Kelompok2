@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('gambar', 255)->nullable();
             $table->enum('kategori', ['AKADEMIK', 'SOSIAL', 'KREATIF']);
             $table->enum('status', ['DRAFT', 'AKTIF', 'ARSIP'])->default('DRAFT');
+            $table->date('tanggal_pelaksanaan')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
 

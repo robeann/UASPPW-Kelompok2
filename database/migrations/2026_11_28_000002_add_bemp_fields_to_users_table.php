@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->unsignedInteger('id_divisi')->nullable();
-            $table->string('nim', 20)->nullable();
+            $table->string('nim', 20);
             $table->string('no_whatsapp', 20)->nullable();
             $table->unsignedSmallInteger('angkatan')->nullable();
             $table->enum('role', ['STAFF', 'SEKRETARIS', 'BENDAHARA', 'ADMIN'])->default('STAFF');

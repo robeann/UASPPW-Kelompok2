@@ -20,9 +20,16 @@ return new class extends Migration
             $table->string('gambar', 255)->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
+            $table->string('email', 191)->nullable();
+            $table->string('alamat', 255)->nullable();
+            $table->string('instagram', 255)->nullable();
+            $table->string('tiktok', 255)->nullable();
+            $table->string('youtube', 255)->nullable();
         });
 
-        DB::statement('ALTER TABLE profil_bemp ADD CONSTRAINT chk_profil_bemp_tunggal CHECK (id_profil = 1)');
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('ALTER TABLE profil_bemp ADD CONSTRAINT chk_profil_bemp_tunggal CHECK (id_profil = 1)');
+        }
     }
 
     public function down(): void

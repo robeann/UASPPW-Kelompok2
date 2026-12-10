@@ -17,10 +17,14 @@ return new class extends Migration
             $table->string('nama_pembeli', 120);
             $table->string('no_whatsapp', 20);
             $table->decimal('total', 14, 2);
-            $table->enum('metode_pembayaran', ['COD', 'QRIS']);
+            $table->enum('metode_pembayaran', ['TUNAI', 'QRIS']);
+            $table->enum('metode_penerimaan', ['AMBIL', 'ANTAR'])->default('AMBIL');
+            $table->string('jam_penerimaan', 5)->nullable();
+            $table->string('lokasi_pengantaran', 255)->nullable();
             $table->enum('status_pembayaran', ['MENUNGGU', 'LUNAS', 'DITOLAK'])->default('MENUNGGU');
             $table->enum('status_pesanan', ['DIBUAT', 'SIAP_DIAMBIL', 'DIAMBIL', 'DIBATALKAN', 'TIDAK_DIAMBIL'])->default('DIBUAT');
             $table->string('bukti_pembayaran', 255)->nullable();
+            $table->timestamp('batas_waktu_bayar')->nullable();
             $table->unsignedBigInteger('diverifikasi_oleh')->nullable();
             $table->dateTime('waktu_verifikasi')->nullable();
             $table->dateTime('diambil_pada')->nullable();

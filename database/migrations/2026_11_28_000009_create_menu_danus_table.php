@@ -14,9 +14,11 @@ return new class extends Migration
             $table->increments('id_menu');
             $table->unsignedInteger('id_event');
             $table->string('nama_produk', 120);
+            $table->enum('kategori', ['MAKANAN', 'MINUMAN', 'MERCHANDISE'])->default('MAKANAN');
             $table->text('deskripsi')->nullable();
             $table->decimal('harga', 14, 2);
             $table->unsignedInteger('stok')->default(0);
+            $table->string('satuan', 20)->nullable()->default('porsi');
             $table->string('foto', 255)->nullable();
             $table->boolean('aktif')->default(true);
             $table->timestamp('created_at')->useCurrent();

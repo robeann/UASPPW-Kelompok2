@@ -22,9 +22,11 @@ return new class extends Migration
             $table->string('nim', 20);
             $table->string('email', 191);
             $table->string('no_whatsapp', 20);
-            $table->unsignedSmallInteger('angkatan');
+            $table->unsignedSmallInteger('angkatan')->nullable();
             $table->text('alasan');
             $table->string('tautan_berkas', 500)->nullable();
+            $table->string('berkas_krs', 255)->nullable();
+            $table->string('berkas_cv', 255)->nullable();
             $table->enum('status', ['MENDAFTAR', 'SELEKSI_BERKAS', 'WAWANCARA', 'LOLOS', 'DITOLAK'])->default('MENDAFTAR');
             $table->text('catatan_seleksi')->nullable();
             $table->timestamp('created_at')->useCurrent();

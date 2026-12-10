@@ -13,6 +13,7 @@ return new class extends Migration
 
             $table->increments('id_kategori');
             $table->string('nama_kategori', 80)->unique();
+            $table->enum('jenis', ['MASUK', 'KELUAR'])->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
