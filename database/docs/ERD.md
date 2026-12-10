@@ -13,7 +13,7 @@ erDiagram
         timestamp created_at "NULL"
         timestamp updated_at "NULL"
         int_unsigned id_divisi FK "NULL"
-        varchar(20) nim UK "NULL"
+        varchar(20) nim UK
         varchar(20) no_whatsapp "NULL"
         smallint_unsigned angkatan "NULL"
         enum role "ENUM('STAFF','SEKRETARIS','BENDAHARA','ADMIN')"
@@ -41,17 +41,19 @@ erDiagram
     }
     pendaftaran {
         int_unsigned id_pendaftaran PK
-        int_unsigned id_periode FK
+        int_unsigned id_periode FK "UK gabungan: id_periode + nim"
         int_unsigned id_divisi_1 FK
         int_unsigned id_divisi_2 FK "NULL"
         bigint_unsigned id_user FK, UK "NULL"
         varchar(120) nama
-        varchar(20) nim
+        varchar(20) nim "UK gabungan: id_periode + nim"
         varchar(191) email
         varchar(20) no_whatsapp
-        smallint_unsigned angkatan
+        smallint_unsigned angkatan "NULL"
         text alasan
         varchar(500) tautan_berkas "NULL"
+        varchar(255) berkas_krs "NULL"
+        varchar(255) berkas_cv "NULL"
         enum status "ENUM('MENDAFTAR','SELEKSI_BERKAS','WAWANCARA','LOLOS','DITOLAK')"
         text catatan_seleksi "NULL"
         timestamp created_at
@@ -77,8 +79,8 @@ erDiagram
     }
     absensi {
         int_unsigned id_absensi PK
-        int_unsigned id_rapat FK
-        bigint_unsigned id_user FK
+        int_unsigned id_rapat FK "UK gabungan: id_rapat + id_user"
+        bigint_unsigned id_user FK "UK gabungan: id_rapat + id_user"
         enum status "ENUM('HADIR','IZIN','ALPA')"
         datetime waktu_absen "NULL"
         bigint_unsigned dicatat_oleh FK "NULL"
@@ -108,6 +110,7 @@ erDiagram
         varchar(255) gambar "NULL"
         enum kategori "ENUM('AKADEMIK','SOSIAL','KREATIF')"
         enum status "ENUM('DRAFT','AKTIF','ARSIP')"
+        date tanggal_pelaksanaan "NULL"
         timestamp created_at
         timestamp updated_at
     }
@@ -120,12 +123,18 @@ erDiagram
         varchar(255) gambar "NULL"
         timestamp created_at
         timestamp updated_at
+        varchar(191) email "NULL"
+        varchar(255) alamat "NULL"
+        varchar(255) instagram "NULL"
+        varchar(255) tiktok "NULL"
+        varchar(255) youtube "NULL"
     }
     kritikSaran["kritik_saran"] {
         int_unsigned id_kritik_saran PK
         varchar(120) nama "NULL"
         varchar(191) email "NULL"
         varchar(150) subjek "NULL"
+        enum kategori "ENUM('KRITIK','SARAN','MASUKAN','LAINNYA')"
         text pesan
         enum status "ENUM('BARU','DIBACA','SELESAI')"
         timestamp created_at
@@ -147,11 +156,13 @@ erDiagram
     }
     menuDanus["menu_danus"] {
         int_unsigned id_menu PK
-        int_unsigned id_event FK
-        varchar(120) nama_produk
+        int_unsigned id_event FK "UK gabungan: id_event + nama_produk"
+        varchar(120) nama_produk "UK gabungan: id_event + nama_produk"
+        enum kategori "ENUM('MAKANAN','MINUMAN','MERCHANDISE')"
         text deskripsi "NULL"
         decimal harga "DECIMAL(14,2)"
         int_unsigned stok
+        varchar(20) satuan "NULL"
         varchar(255) foto "NULL"
         tinyint(1) aktif
         timestamp created_at
@@ -164,10 +175,14 @@ erDiagram
         varchar(120) nama_pembeli
         varchar(20) no_whatsapp
         decimal total "DECIMAL(14,2)"
-        enum metode_pembayaran "ENUM('COD','QRIS')"
+        enum metode_pembayaran "ENUM('TUNAI','QRIS')"
+        enum metode_penerimaan "ENUM('AMBIL','ANTAR')"
+        varchar(5) jam_penerimaan "NULL"
+        varchar(255) lokasi_pengantaran "NULL"
         enum status_pembayaran "ENUM('MENUNGGU','LUNAS','DITOLAK')"
         enum status_pesanan "ENUM('DIBUAT','SIAP_DIAMBIL','DIAMBIL','DIBATALKAN','TIDAK_DIAMBIL')"
         varchar(255) bukti_pembayaran "NULL"
+        timestamp batas_waktu_bayar "NULL"
         bigint_unsigned diverifikasi_oleh FK "NULL"
         datetime waktu_verifikasi "NULL"
         datetime diambil_pada "NULL"
@@ -178,8 +193,8 @@ erDiagram
     }
     itemPesanan["item_pesanan"] {
         int_unsigned id_item PK
-        int_unsigned id_pesanan FK
-        int_unsigned id_menu FK
+        int_unsigned id_pesanan FK "UK gabungan: id_pesanan + id_menu"
+        int_unsigned id_menu FK "UK gabungan: id_pesanan + id_menu"
         int_unsigned jumlah
         decimal harga_satuan "DECIMAL(14,2)"
         timestamp created_at
@@ -201,6 +216,7 @@ erDiagram
     kategoriKas["kategori_kas"] {
         int_unsigned id_kategori PK
         varchar(80) nama_kategori UK
+        enum jenis "ENUM('MASUK','KELUAR') NULL"
         timestamp created_at
         timestamp updated_at
     }
@@ -210,7 +226,7 @@ erDiagram
         bigint_unsigned dicatat_oleh FK
         date tanggal
         enum jenis "ENUM('MASUK','KELUAR')"
-        varchar(255) keterangan
+        varchar(255) keterangan "NULL"
         decimal jumlah "DECIMAL(14,2)"
         timestamp created_at
         timestamp updated_at
