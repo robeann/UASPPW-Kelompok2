@@ -1,7 +1,10 @@
 <?php
 
-it('returns a successful response', function () {
+it('serves the frontend home page at the root URL', function () {
     $response = $this->get('/');
 
-    $response->assertStatus(200);
+    $response
+        ->assertOk()
+        ->assertSee('<title>Beranda | BEMP Ilmu Komputer</title>', false)
+        ->assertSee('<base href="/frontend/">', false);
 });
