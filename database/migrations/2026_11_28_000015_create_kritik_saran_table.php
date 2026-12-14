@@ -18,6 +18,10 @@ return new class extends Migration
             $table->enum('kategori', ['KRITIK', 'SARAN', 'MASUKAN', 'LAINNYA'])->default('SARAN');
             $table->text('pesan');
             $table->enum('status', ['BARU', 'DIBACA', 'SELESAI'])->default('BARU');
+            $table->text('tanggapan')->nullable();
+            $table->unsignedBigInteger('ditanggapi_oleh')->nullable();
+            $table->dateTime('ditanggapi_pada')->nullable();
+            $table->foreign('ditanggapi_oleh')->references('id')->on('users');
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });

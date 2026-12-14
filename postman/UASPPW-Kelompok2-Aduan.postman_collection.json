@@ -1,0 +1,431 @@
+{
+    "info": {
+        "name": "UASPPW Kelompok 2 - Aduan & Saran",
+        "description": "Koleksi M8-01 sampai M8-08. Jalankan pada database pengujian. Isi token sekretaris pada variabel token dan token staf pada token_staff. Kiriman publik 201 menyimpan aduan_id yang dipakai untuk detail dan PATCH.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://127.0.0.1:8000",
+            "type": "string"
+        },
+        {
+            "key": "token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "token_staff",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "aduan_id",
+            "value": "",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "M8-06 Pengiriman publik",
+            "item": [
+                {
+                    "name": "Kirim tanpa login (201)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 201', function () {",
+                                    "    pm.response.to.have.status(201);",
+                                    "});",
+                                    "if (pm.response.code === 201) {",
+                                    "    pm.collectionVariables.set('aduan_id', pm.response.json().data.id_kritik_saran);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "url": "{{base_url}}/api/aduan",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"kategori\": \"saran\",\n  \"pesan\": \"Tambahkan tempat pengumpulan buku.\",\n  \"nama\": \"Pengirim Fiktif\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Pesan kosong (422)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 422', function () {",
+                                    "    pm.response.to.have.status(422);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "url": "{{base_url}}/api/aduan",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"kategori\": \"SARAN\",\n  \"pesan\": \"\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Pesan 1001 karakter (422)",
+                    "event": [
+                        {
+                            "listen": "prerequest",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.variables.set('pesan_panjang', 'a'.repeat(1001));"
+                                ]
+                            }
+                        },
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 422', function () {",
+                                    "    pm.response.to.have.status(422);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "url": "{{base_url}}/api/aduan",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"kategori\": \"SARAN\",\n  \"pesan\": \"{{pesan_panjang}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Melebihi 5 kiriman per menit (429)",
+                    "event": [
+                        {
+                            "listen": "prerequest",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const request = {",
+                                    "    url: pm.variables.replaceIn('{{base_url}}/api/aduan'),",
+                                    "    method: 'POST',",
+                                    "    header: { Accept: 'application/json', 'Content-Type': 'application/json' },",
+                                    "    body: { mode: 'raw', raw: JSON.stringify({",
+                                    "        kategori: 'MASUKAN', pesan: 'Kiriman fiktif untuk menguji batas.',",
+                                    "    }) },",
+                                    "};",
+                                    "",
+                                    "for (let kiriman = 0; kiriman < 5; kiriman++) {",
+                                    "    const response = await pm.sendRequest(request);",
+                                    "    if (![201, 429].includes(response.code)) {",
+                                    "        throw new Error('Kiriman uji gagal dengan HTTP ' + response.code);",
+                                    "    }",
+                                    "}"
+                                ]
+                            }
+                        },
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 429', function () {",
+                                    "    pm.response.to.have.status(429);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "url": "{{base_url}}/api/aduan",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"kategori\": \"MASUKAN\",\n  \"pesan\": \"Kiriman fiktif keenam untuk menguji batas.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "description": "Skrip mengirim lima aduan fiktif dari Postman sebelum request utama. Tunggu satu menit sebelum mengulang pengujian pengiriman publik."
+                    }
+                }
+            ]
+        },
+        {
+            "name": "M8-07 Akses kelola aduan",
+            "item": [
+                {
+                    "name": "Pengunjung membuka daftar (401)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 401', function () {",
+                                    "    pm.response.to.have.status(401);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "url": "{{base_url}}/api/aduan"
+                    }
+                },
+                {
+                    "name": "Staf membuka daftar (403)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 403', function () {",
+                                    "    pm.response.to.have.status(403);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token_staff}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "url": "{{base_url}}/api/aduan"
+                    }
+                },
+                {
+                    "name": "Sekretaris membuka daftar dengan filter (200)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "url": "{{base_url}}/api/aduan?status=masuk&kategori=SARAN"
+                    }
+                },
+                {
+                    "name": "Sekretaris membuka detail (200)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "url": "{{base_url}}/api/aduan/{{aduan_id}}"
+                    }
+                },
+                {
+                    "name": "Sekretaris memperbarui status dan tanggapan (200)",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "pm.test('HTTP 200', function () {",
+                                    "    pm.response.to.have.status(200);",
+                                    "});"
+                                ]
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Accept",
+                                "value": "application/json"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{token}}",
+                                    "type": "string"
+                                }
+                            ]
+                        },
+                        "url": "{{base_url}}/api/aduan/{{aduan_id}}",
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"status\": \"diproses\",\n  \"tanggapan\": \"Terima kasih, usulan sedang ditinjau.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

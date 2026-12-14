@@ -139,7 +139,7 @@
 
             <div class="feedback-form-container">
 
-                <form id="feedbackForm">
+                <form id="feedbackForm" action="/api/aduan" method="post">
 
 
                     <!-- KATEGORI -->
@@ -150,7 +150,7 @@
                             Kategori <span>*</span>
                         </label>
 
-                        <select id="kategori" name="kategori" required>
+                        <select id="kategori" name="kategori" aria-describedby="kategori-error" required>
 
                             <option value="" disabled selected>
                                 Pilih kategori
@@ -173,6 +173,7 @@
                             </option>
 
                         </select>
+                        <p id="kategori-error" data-aduan-error="kategori" aria-live="polite"></p>
 
                     </div>
 
@@ -189,8 +190,10 @@
                             type="text"
                             id="nama"
                             name="nama"
+                            aria-describedby="nama-error"
                             placeholder="Masukkan nama Anda"
                         >
+                        <p id="nama-error" data-aduan-error="nama" aria-live="polite"></p>
 
                     </div>
 
@@ -206,16 +209,19 @@
                         <textarea
                             id="pesan"
                             name="pesan"
+                            aria-describedby="pesan-error"
                             rows="6"
                             placeholder="Tulis pesan Anda..."
                             required
                         ></textarea>
+                        <p id="pesan-error" data-aduan-error="pesan" aria-live="polite"></p>
 
                     </div>
 
 
                     <!-- TOMBOL KIRIM -->
 
+                    <p id="aduan-form-info" role="status"></p>
                     <div class="feedback-submit">
 
                         <button type="submit" class="btn-feedback">
@@ -331,40 +337,7 @@
     </footer>
 
 
-    <!-- ================= JAVASCRIPT FORM ================= -->
-
-    <script>
-
-        const feedbackForm = document.getElementById("feedbackForm");
-
-        feedbackForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const kategori = document.getElementById("kategori").value;
-            const nama = document.getElementById("nama").value;
-            const pesan = document.getElementById("pesan").value;
-
-            if (kategori === "" || pesan.trim() === "") {
-
-                alert("Mohon lengkapi kategori dan pesan!");
-
-                return;
-
-            }
-
-            alert(
-                "Terima kasih atas kritik dan saran Anda!\n\n" +
-                "Kategori: " + kategori +
-                "\nNama: " + (nama || "Anonim") +
-                "\nPesan berhasil divalidasi."
-            );
-
-            feedbackForm.reset();
-
-        });
-
-    </script>
+    <script src="/frontend/js/aduan-form.js" defer></script>
 
 </body>
 
