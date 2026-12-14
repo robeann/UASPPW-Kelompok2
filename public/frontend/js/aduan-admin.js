@@ -1,10 +1,5 @@
 (() => {
-    const token = sessionStorage.getItem('token');
-
-    if (!token) {
-        return;
-    }
-
+    const { apiRequest } = window.WebBempAuth;
     const panel = document.getElementById('aduan-panel');
     const info = document.getElementById('aduan-admin-info');
     const kategori = document.getElementById('aduan-kategori');
@@ -19,33 +14,6 @@
     const labelStatus = { masuk: 'Masuk', diproses: 'Diproses', selesai: 'Selesai' };
     let aduanDipilih;
     let nomorPermintaan = 0;
-
-    async function mintaAduan(path = '', options = {}) {
-        const response = await fetch('/api/aduan' + path, {
-            ...options,
-            headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + token,
-            },
-        });
-
-        if (response.status === 401 || response.status === 403) {
-            panel.hidden = true;
-            editor.close();
-            info.textContent = response.status === 401
-                ? 'Perlu login untuk melihat aduan.'
-                : 'Halaman ini hanya untuk sekretaris dan admin.';
-            return;
-        }
-
-        const data = await response.json();
-        if (!response.ok) {
-            throw new Error(Object.values(data.errors || {}).flat()[0] || data.message);
-        }
-
-        return data.data;
-    }
 
     async function muatAduan(pesanSukses = '') {
         const permintaan = ++nomorPermintaan;
@@ -62,9 +30,9 @@
         tabel.replaceChildren();
 
         try {
-            const daftar = await mintaAduan(filter.size ? '?' + filter : '');
+            const { data: daftar } = await apiRequest('/api/aduan' + (filter.size ? '?' + filter : ''));
 
-            if (permintaan !== nomorPermintaan || !daftar) {
+            if (permintaan !== nomorPermintaan) {
                 return;
             }
 
@@ -101,6 +69,7 @@
             }
         } catch (error) {
             if (permintaan === nomorPermintaan) {
+                panel.hidden = error.status === 403 || panel.hidden;
                 info.textContent = error.message || 'Gagal memuat aduan.';
             }
         }
@@ -139,17 +108,23 @@
         }
 
         try {
-            const hasil = await mintaAduan('/' + aduanDipilih.id_kritik_saran, {
+            await apiRequest('/api/aduan/' + aduanDipilih.id_kritik_saran, {
                 method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
             });
 
-            if (hasil) {
-                editor.close();
-                await muatAduan('Aduan berhasil diperbarui.');
-            }
+            editor.close();
+            await muatAduan('Aduan berhasil diperbarui.');
         } catch (error) {
-            infoEditor.textContent = error.message || 'Gagal memperbarui aduan.';
+            if (error.status === 403) {
+                editor.close();
+                panel.hidden = true;
+                info.textContent = error.message;
+                return;
+            }
+
+            infoEditor.textContent = Object.values(error.errors || {}).flat()[0] || error.message || 'Gagal memperbarui aduan.';
         } finally {
             simpan.disabled = false;
             batal.disabled = false;

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\KritikSaran;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -39,7 +38,6 @@ class AduanController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $this->penanggap($request);
         $this->normalisasiKategori($request);
         $filter = $request->validate([
             'status' => ['sometimes', 'required', 'string', Rule::in(array_keys(self::STATUS_DB))],
@@ -61,9 +59,8 @@ class AduanController extends Controller
         return $this->successResponse($aduan, 'Daftar aduan berhasil diambil.');
     }
 
-    public function show(Request $request, string $id): JsonResponse
+    public function show(string $id): JsonResponse
     {
-        $this->penanggap($request);
         $aduan = KritikSaran::findOrFail($id);
 
         return $this->successResponse($this->formatAduan($aduan), 'Detail aduan berhasil diambil.');
@@ -71,7 +68,6 @@ class AduanController extends Controller
 
     public function update(Request $request, string $id): JsonResponse
     {
-        $penanggap = $this->penanggap($request);
         $aduan = KritikSaran::findOrFail($id);
         $data = $request->validate([
             'status' => ['sometimes', 'required', 'string', Rule::in(array_keys(self::STATUS_DB))],
@@ -88,22 +84,13 @@ class AduanController extends Controller
             }
 
             // Catat siapa yang menulis tanggapan dan kapan.
-            $data['ditanggapi_oleh'] = $penanggap->id;
+            $data['ditanggapi_oleh'] = $request->user()->id;
             $data['ditanggapi_pada'] = now();
         }
 
         $aduan->update($data);
 
         return $this->successResponse($this->formatAduan($aduan), 'Aduan berhasil diperbarui.');
-    }
-
-    private function penanggap(Request $request): User
-    {
-        $user = $request->user('sanctum');
-        abort_if($user === null, 401, 'Tidak terautentikasi. Silakan login terlebih dahulu.');
-        abort_unless(in_array($user->role, ['SEKRETARIS', 'ADMIN'], true), 403);
-
-        return $user;
     }
 
     private function normalisasiKategori(Request $request): void

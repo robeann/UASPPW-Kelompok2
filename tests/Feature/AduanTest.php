@@ -50,15 +50,22 @@ it('menolak akses pengunjung pada rute kelola aduan dengan respons JSON', functi
 });
 
 it('menolak staf yang mencoba mengelola aduan', function () {
-    Sanctum::actingAs(User::factory()->create(['role' => 'STAFF']));
+    Sanctum::actingAs(User::factory()->create(['role' => 'STAFF', 'status' => 'AKTIF']));
 
-    $this->getJson('/api/aduan')->assertForbidden()->assertJsonPath('success', false);
+    $this->getJson('/api/aduan')->assertForbidden()->assertJsonPath('message', 'Akses ditolak.');
     $this->getJson('/api/aduan/1')->assertForbidden();
     $this->patchJson('/api/aduan/1', ['status' => 'selesai'])->assertForbidden();
 });
 
+it('menolak sekretaris yang akunnya nonaktif', function () {
+    Sanctum::actingAs(User::factory()->create(['role' => 'SEKRETARIS', 'status' => 'NONAKTIF']));
+
+    $this->getJson('/api/aduan')->assertForbidden()->assertJsonPath('message', 'Akun tidak aktif.');
+    $this->patchJson('/api/aduan/1', ['status' => 'selesai'])->assertForbidden();
+});
+
 it('menampilkan aduan terbaru yang cocok dengan kedua filter untuk sekretaris', function () {
-    Sanctum::actingAs(User::factory()->create(['role' => 'SEKRETARIS']));
+    $this->actingAs(User::factory()->create(['role' => 'SEKRETARIS', 'status' => 'AKTIF']), 'web');
     $aduanLama = KritikSaran::create(['kategori' => 'KRITIK', 'pesan' => 'Contoh kritik pertama.', 'status' => 'DIBACA']);
     $aduanBaru = KritikSaran::create(['kategori' => 'KRITIK', 'pesan' => 'Contoh kritik kedua.', 'status' => 'DIBACA']);
     KritikSaran::create(['kategori' => 'KRITIK', 'pesan' => 'Contoh kritik baru masuk.', 'status' => 'BARU']);
@@ -85,8 +92,8 @@ it('membuka detail dengan token admin dan mengembalikan 404 untuk ID yang tidak 
 });
 
 it('mencatat tanggapan, penanggap, dan waktu ketika sekretaris membalas', function () {
-    $sekretaris = User::factory()->create(['role' => 'SEKRETARIS']);
-    Sanctum::actingAs($sekretaris);
+    $sekretaris = User::factory()->create(['role' => 'SEKRETARIS', 'status' => 'AKTIF']);
+    $this->actingAs($sekretaris, 'web');
     $aduan = KritikSaran::create(['kategori' => 'SARAN', 'pesan' => 'Contoh saran.', 'status' => 'BARU']);
     $alamat = '/api/aduan/'.$aduan->getKey();
     $this->freezeSecond();
@@ -107,4 +114,17 @@ it('mencatat tanggapan, penanggap, dan waktu ketika sekretaris membalas', functi
     $this->travel(1)->minute();
     $this->patchJson($alamat, ['status' => 'diproses'])->assertOk();
     expect($aduan->fresh()->ditanggapi_pada->equalTo($aduan->ditanggapi_pada))->toBeTrue();
+});
+
+it('menyajikan form publik dan dialog sekretaris dari Blade', function () {
+    $this->get('/kritik-saran')->assertOk()
+        ->assertSee('id="feedbackForm"', false)
+        ->assertSee('session-auth.js" data-public', false)
+        ->assertSee('/frontend/js/aduan-form.js', false);
+
+    $this->actingAs(User::factory()->make(['role' => 'SEKRETARIS', 'status' => 'AKTIF']), 'web')
+        ->get('/dashboard/sekretaris/kritik-saran')->assertOk()
+        ->assertSee('id="aduan-editor"', false)
+        ->assertSee('/frontend/js/aduan-admin.js', false)
+        ->assertSee('/dashboard/sekretaris/kritik-saran" class="active"', false);
 });

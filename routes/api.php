@@ -1,5 +1,59 @@
 <?php
 
+use App\Http\Controllers\Api\AccountController;
+use App\Http\Controllers\Api\ApplicantController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DivisiController;
+use App\Http\Controllers\Api\PendaftaranController;
+use App\Http\Controllers\Api\PeriodeOprecController;
+use App\Http\Controllers\Api\RapatController;
+use App\Http\Middleware\EnsureUserIsActive;
+use Illuminate\Support\Facades\Route;
+
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+
+Route::get('/periode-oprec', [PeriodeOprecController::class, 'index']);
+Route::get('/divisi', [DivisiController::class, 'index']);
+Route::post('/pendaftaran', [PendaftaranController::class, 'store'])
+    ->middleware('throttle:10,1');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::get('/me', [AuthController::class, 'me'])
+        ->middleware(EnsureUserIsActive::class);
+
+    Route::middleware(['role:ADMIN', EnsureUserIsActive::class])
+        ->prefix('akun')
+        ->group(function () {
+            Route::get('/', [AccountController::class, 'index']);
+            Route::post('/', [AccountController::class, 'store']);
+            Route::patch('/{id}', [AccountController::class, 'update'])->whereNumber('id');
+        });
+
+    Route::middleware(['role:ADMIN', EnsureUserIsActive::class])
+        ->prefix('pendaftar')
+        ->group(function () {
+            Route::get('/', [ApplicantController::class, 'index']);
+            Route::patch('/{id}', [ApplicantController::class, 'update'])->whereNumber('id');
+        });
+
+    Route::middleware(EnsureUserIsActive::class)
+        ->prefix('rapat')
+        ->group(function () {
+            Route::get('/', [RapatController::class, 'index']);
+            Route::get('/{id}', [RapatController::class, 'show'])->whereNumber('id');
+        });
+
+    Route::middleware(['role:SEKRETARIS,ADMIN', EnsureUserIsActive::class])
+        ->prefix('rapat')
+        ->group(function () {
+            Route::post('/', [RapatController::class, 'store']);
+            Route::patch('/{id}', [RapatController::class, 'update'])->whereNumber('id');
+            Route::delete('/{id}', [RapatController::class, 'destroy'])->whereNumber('id');
+        });
+});
+
 require __DIR__.'/api/kas.php';
 require __DIR__.'/api/danus.php';
 require __DIR__.'/api/aduan.php';

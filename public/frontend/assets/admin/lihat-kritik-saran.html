@@ -7,66 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/frontend/style.css?v=2">
-    <style>
-        #aduan-editor {
-            width: min(480px, 90vw);
-            max-width: none;
-            max-height: 90vh;
-            margin: auto;
-            padding: 24px;
-            border: 0;
-            border-radius: 12px;
-            color: var(--text);
-            box-shadow: 0 16px 48px rgb(0 0 0 / 20%);
-        }
-
-        #aduan-editor::backdrop {
-            background: rgb(0 0 0 / 55%);
-        }
-
-        #aduan-editor form {
-            display: grid;
-            gap: 16px;
-        }
-
-        #aduan-editor h3 {
-            font-size: 1.25rem;
-        }
-
-        #aduan-editor .form-group {
-            gap: 6px;
-            margin: 0;
-        }
-
-        #aduan-editor label {
-            margin: 0;
-            font-size: 0.875rem;
-            font-weight: 700;
-        }
-
-        #aduan-editor :is(select, textarea) {
-            font-size: 0.875rem;
-        }
-
-        #aduan-editor-info:empty {
-            position: absolute;
-        }
-
-        #aduan-editor .aduan-editor-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 8px;
-        }
-
-        #aduan-editor .aduan-editor-actions button {
-            min-height: 40px;
-            padding: 8px 16px;
-            font-size: 0.875rem;
-            font-weight: 600;
-        }
-    </style>
+    <link rel="stylesheet" href="/frontend/style.css">
 </head>
 <body class="staf-page">
 <header class="staf-header">
@@ -121,51 +62,24 @@
 <div class="staf-section-heading">
     <h2>Kritik &amp; Saran</h2>
 </div>
-<p id="aduan-admin-info" role="status">Perlu login untuk melihat aduan.</p>
-<div id="aduan-panel" hidden>
 <div class="staf-toolbar">
-    <div class="staf-filters" id="aduan-kategori" role="group" aria-label="Filter kategori">
-        <button type="button" class="staf-chip active" data-kategori="" aria-pressed="true">Semua</button>
-        <button type="button" class="staf-chip" data-kategori="KRITIK" aria-pressed="false">Kritik</button>
-        <button type="button" class="staf-chip" data-kategori="SARAN" aria-pressed="false">Saran</button>
-        <button type="button" class="staf-chip" data-kategori="MASUKAN" aria-pressed="false">Masukan</button>
-        <button type="button" class="staf-chip" data-kategori="LAINNYA" aria-pressed="false">Lainnya</button>
+    <div class="staf-filters">
+        <a class="staf-chip active" href="#">Semua</a>
+        <a class="staf-chip" href="#">Kritik</a>
+        <a class="staf-chip" href="#">Saran</a>
     </div>
-    <label for="aduan-status-filter">Status</label>
-    <select id="aduan-status-filter">
-        <option value="">Semua status</option>
-        <option value="masuk">Masuk</option>
-        <option value="diproses">Diproses</option>
-        <option value="selesai">Selesai</option>
-    </select>
+    <input class="staf-search" type="search" placeholder="Cari..." aria-label="Cari">
 </div>
 <div class="staf-table-wrap">
 <table class="staf-table">
-<thead><tr><th>Tanggal</th><th>Kategori</th><th>Nama</th><th>Pesan</th><th>Status</th><th>Aksi</th></tr></thead>
-<tbody id="aduan-rows"></tbody></table></div>
-<dialog id="aduan-editor" aria-labelledby="aduan-editor-title">
-    <form id="aduan-editor-form">
-        <h3 id="aduan-editor-title">Edit aduan</h3>
-        <div class="form-group">
-            <label for="aduan-status">Status</label>
-            <select id="aduan-status" name="status" required>
-                <option value="masuk">Masuk</option>
-                <option value="diproses">Diproses</option>
-                <option value="selesai">Selesai</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label for="aduan-tanggapan">Tanggapan</label>
-            <textarea id="aduan-tanggapan" name="tanggapan" rows="4"></textarea>
-        </div>
-        <p id="aduan-editor-info" role="status"></p>
-        <div class="aduan-editor-actions">
-            <button type="button" id="aduan-editor-cancel" class="staf-outline-btn">Batal</button>
-            <button type="submit" class="staf-primary-btn">Simpan</button>
-        </div>
-    </form>
-</dialog>
-</div>
+<thead><tr><th>Tanggal</th><th>Kategori</th><th>Nama</th><th>Pesan</th><th>Aksi</th></tr></thead>
+<tbody>
+<tr><td>15 Jun 2026</td><td>Open Recruitment</td><td>Rafli Pratama</td><td>Mohon jadwal rapat dipublikasikan lebih awal</td><td><a class="staf-outline-btn" href="#">Edit</a></td></tr>
+<tr><td>10 Jun 2026</td><td>Rapat</td><td>Salsabila Putri</td><td>Danus perlu menu baru</td><td><a class="staf-outline-btn" href="#">Edit</a></td></tr>
+<tr><td>5 Jun 2026</td><td>Kegiatan</td><td>Dimas Aditama</td><td>Kegiatan bagus, lanjutkan</td><td><a class="staf-outline-btn" href="#">Edit</a></td></tr>
+<tr><td>1 Jun 2026</td><td>Akademik</td><td>Nayla Febriani</td><td>Tambah workshop coding</td><td><a class="staf-outline-btn" href="#">Edit</a></td></tr>
+<tr><td>28 Mei 2026</td><td>Sosial</td><td>Naufal Hakim</td><td>Info kas dibuat transparan</td><td><a class="staf-outline-btn" href="#">Edit</a></td></tr>
+</tbody></table></div>
 </section>
 </main>
 </div>
@@ -177,6 +91,6 @@
     <div><h4>Ikuti Kami</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a></div>
     <div><h4>Kontak Kami</h4><p>bemp.ilkom@unj.ac.id</p><p>Gedung Dewi Sartika, UNJ</p><p>Rawamangun, Jakarta Timur</p></div>
 </footer>
-<script src="/frontend/js/aduan-admin.js" defer></script>
+<script src="/frontend/assets/js/session-auth.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 (() => {
+    const { apiRequest } = window.WebBempAuth;
     const form = document.getElementById('feedbackForm');
     const info = document.getElementById('aduan-form-info');
     const tombol = form.querySelector('[type="submit"]');
@@ -15,37 +16,33 @@
         }
 
         try {
-            const response = await fetch(form.getAttribute('action'), {
+            const fields = new FormData(form);
+            fields.delete('_token');
+            const data = await apiRequest(form.getAttribute('action'), {
                 method: 'POST',
-                headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-                body: JSON.stringify(Object.fromEntries(new FormData(form))),
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.fromEntries(fields)),
             });
-
-            if (response.status === 429) {
+            info.textContent = data.message || 'Aduan berhasil dikirim.';
+            form.reset();
+        } catch (error) {
+            if (error.status === 429) {
                 info.textContent = 'Terlalu banyak kiriman, coba lagi sebentar.';
                 return;
             }
 
-            const data = await response.json();
-            info.textContent = data.message || 'Aduan gagal dikirim.';
-
-            if (response.status === 201) {
-                form.reset();
-            }
-
-            if (response.status === 422) {
+            info.textContent = error.message || 'Aduan gagal dikirim. Coba lagi sebentar.';
+            if (error.status === 422) {
                 for (const pesan of pesanField) {
                     const field = pesan.dataset.aduanError;
-                    const error = data.errors?.[field]?.[0];
+                    const detail = error.errors[field]?.[0];
 
-                    if (error) {
-                        pesan.textContent = error;
+                    if (detail) {
+                        pesan.textContent = detail;
                         form.elements[field].setAttribute('aria-invalid', 'true');
                     }
                 }
             }
-        } catch {
-            info.textContent = 'Aduan gagal dikirim. Coba lagi sebentar.';
         } finally {
             tombol.disabled = false;
         }

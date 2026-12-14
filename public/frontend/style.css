@@ -2524,6 +2524,12 @@ body.danusan {
     line-height: 1.6;
 }
 
+.login-error {
+    margin-bottom: 18px;
+    color: #ffdfdf;
+    font-size: 12px;
+}
+
 /* Field */
 .login-form-group { margin-bottom: 20px; }
 
@@ -4747,6 +4753,7 @@ body.danusan {
 }
 .staf-profile-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
 .staf-note { margin: 9px 0 0; color: #829491; font-size: 8px; }
+.rapat-field-error { color: #8d3434; }
 .staf-page .staf-sidebar a.active { color: #fff; background: #006b68; }
 
 /* Calendar refinements to match the July 2026 reference UI */
@@ -5576,6 +5583,11 @@ body {
 .btn-recruitment-apply:hover { background-color: #f0cc00; }
 .btn-recruitment-apply span { transition: transform 0.3s; }
 .btn-recruitment-apply:hover span { transform: translateX(4px); }
+.btn-recruitment-apply[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+    pointer-events: none;
+}
 
 .recruitment-hero-image {
     width: 45%;
@@ -6025,6 +6037,14 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-registration-submit:disabled {
+    border-color: var(--primary);
+    background-color: var(--primary);
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+}
+
 /* Desktop */
 @media (min-width: 761px) {
     .recruitment-status { font-size: 12px; }
@@ -6153,4 +6173,259 @@ body {
 
     .btn-registration-cancel,
     .btn-registration-submit { width: 100%; }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.session-auth-error,
+.account-message {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid #cce4e2;
+    border-radius: 7px;
+    background: #edf8f7;
+    color: #245c58;
+    font-size: 13px;
+}
+
+.account-message.is-error,
+.session-auth-error {
+    border-color: #efcaca;
+    background: #fff1f1;
+    color: #8d3434;
+}
+
+.account-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #526866;
+    font-size: 10px;
+}
+
+.account-filter select,
+.account-role-select,
+.account-status-select,
+.account-form input,
+.account-form select {
+    min-height: 30px;
+    padding: 5px 8px;
+    border: 1px solid #d5e2e0;
+    border-radius: 6px;
+    background: #fff;
+    color: #315653;
+    font: inherit;
+}
+
+.account-dialog {
+    width: min(460px, calc(100% - 28px));
+    max-height: 90vh;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 18px 55px rgb(18 49 47 / 25%);
+}
+
+.account-dialog::backdrop {
+    background: rgb(12 35 33 / 55%);
+}
+
+.account-form {
+    display: grid;
+    gap: 12px;
+    padding: 22px;
+    color: #315653;
+    font-size: 12px;
+}
+
+.account-form h2 {
+    margin: 0;
+    color: #244c49;
+    font-size: 18px;
+}
+
+.account-form label {
+    display: grid;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.account-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.account-form button:disabled,
+.account-form input:disabled,
+.account-role-select:disabled,
+.account-status-select:disabled {
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+.account-form textarea {
+    min-height: 70px;
+    padding: 5px 8px;
+    border: 1px solid #d5e2e0;
+    border-radius: 6px;
+    background: #fff;
+    color: #315653;
+    font: inherit;
+    resize: vertical;
+}
+
+.applicant-detail-list {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 6px 12px;
+    margin: 0;
+    font-size: 12px;
+}
+
+.applicant-detail-list dt {
+    color: #526866;
+    font-weight: 600;
+}
+
+.applicant-detail-list dd {
+    margin: 0;
+    color: #244c49;
+    word-break: break-word;
+}
+
+.session-auth-error {
+    position: fixed;
+    z-index: 20;
+    top: 12px;
+    right: 12px;
+    max-width: min(420px, calc(100% - 24px));
+    box-shadow: 0 5px 20px rgb(18 49 47 / 15%);
+}
+
+
+/* =========================================================
+   21. PERAPIAN RESPONSIVE (harus tetap di paling bawah)
+========================================================= */
+
+/* Tablet & HP: sidebar jadi satu baris menu yang bisa digeser */
+@media (max-width: 900px) {
+    .bendahara-page .bendahara-sidebar,
+    .kategori-page .kategori-sidebar,
+    .produk-page .produk-sidebar,
+    .orders-page .orders-sidebar,
+    .verification-page .verification-sidebar,
+    .staf-page .staf-sidebar {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+        padding: 10px 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        white-space: nowrap;
+        border-right: 0;
+        border-bottom: 1px solid #e3ebeb;
+    }
+
+    /* Pembungkus grup dilebur supaya semua link sejajar */
+    .bendahara-page .sidebar-group, .kategori-page .kategori-menu-group, .produk-page .produk-menu-group, .orders-page .orders-sidebar-group, .verification-page .verification-sidebar-group {
+        display: contents;
+    }
+
+    .bendahara-page .bendahara-sidebar > *,
+    .kategori-page .kategori-sidebar > *,
+    .produk-page .produk-sidebar > *,
+    .orders-page .orders-sidebar > *,
+    .verification-page .verification-sidebar > *,
+    .staf-page .staf-sidebar > *,
+    .bendahara-page .sidebar-group > *, .kategori-page .kategori-menu-group > *, .produk-page .produk-menu-group > *, .orders-page .orders-sidebar-group > *, .verification-page .verification-sidebar-group > * {
+        flex: 0 0 auto;
+    }
+
+    .bendahara-page .bendahara-sidebar a,
+    .kategori-page .kategori-sidebar a,
+    .produk-page .produk-sidebar a,
+    .orders-page .orders-sidebar a,
+    .verification-page .verification-sidebar a,
+    .staf-page .staf-sidebar a {
+        margin: 0;
+        padding: 8px 12px;
+    }
+
+    /* Judul grup (UMUM, SEKRETARIS, dll.) jadi label kecil sebaris */
+    .staf-page .staf-sidebar .staf-sidebar-title,
+    .bendahara-page .bendahara-sidebar .sidebar-heading,
+    .kategori-page .kategori-menu-group h4,
+    .produk-page .produk-menu-group h4,
+    .orders-page .orders-sidebar-group h4,
+    .verification-page .verification-sidebar-group h4 {
+        width: auto;
+        margin: 0 2px 0 8px;
+    }
+
+    /* Area konten memenuhi lebar layar */
+    .staf-main, .staf-workspace,
+    .bendahara-main,
+    .kategori-main,
+    .produk-main,
+    .orders-main,
+    .verification-main {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Footer: deskripsi satu baris penuh */
+    .bendahara-page .bendahara-footer > :first-child,
+    .kategori-page .kategori-footer > :first-child,
+    .produk-page .produk-footer > :first-child,
+    .orders-page .orders-footer > :first-child,
+    .verification-page .verification-footer > :first-child,
+    .staf-page .staf-footer > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    /* Form dua kolom jadi satu kolom */
+    .admin-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-actions,
+    .sekretaris-actions,
+    .admin-form-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Judul halaman & tombol tidak saling berdesakan */
+    .staf-section-heading,
+    .bendahara-page .content-heading {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .staf-title, .staf-page-heading,
+    .bendahara-page .bendahara-title,
+    .kategori-page .kategori-title,
+    .produk-page .produk-title,
+    .orders-page .orders-title,
+    .verification-page .verification-title {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .order-modal-content {
+        width: calc(100% - 32px);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
 }
