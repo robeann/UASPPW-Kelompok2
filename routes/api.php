@@ -57,3 +57,4 @@ Route::middleware('auth:sanctum')->group(function () {
 require __DIR__.'/api/kas.php';
 require __DIR__.'/api/danus.php';
 require __DIR__.'/api/aduan.php';
+require __DIR__.'/api/proker.php';
