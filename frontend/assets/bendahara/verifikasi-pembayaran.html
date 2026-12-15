@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,7 +12,8 @@
 <!-- HEADER -->
 <header class="verification-header">
     <div class="verification-brand">
-        <img src="https://drive.google.com/thumbnail?id=1KoHipPfAswuqT0o_IFSUOmv4BID8knlg&sz=w1000" alt="Logo BEMP Ilmu Komputer">
+        <img src="https://drive.google.com/thumbnail?id=1KoHipPfAswuqT0o_IFSUOmv4BID8knlg&sz=w1000"
+             alt="Logo BEMP Ilmu Komputer">
         <div>
             <span>Badan Eksekutif Mahasiswa Program Studi</span>
             <h2>Ilmu Komputer</h2>
@@ -70,13 +70,11 @@
     <!-- MAIN -->
     <main class="verification-main">
 
-        <!-- TITLE -->
         <section class="verification-title">
             <h1>Verifikasi Pembayaran</h1>
             <p>Beranda › Dashboard › Verifikasi Pembayaran</p>
         </section>
 
-        <!-- CONTENT -->
         <section class="verification-content">
 
             <div class="verification-card">
@@ -104,10 +102,9 @@
                     </div>
 
                     <div class="verification-search">
-                        <input
-                            type="text"
+                        <input type="text"
                             id="searchPayment"
-                            placeholder="Cari..."
+                            placeholder="Cari pesanan..."
                             oninput="cariPembayaran()">
                         <span>⌕</span>
                     </div>
@@ -287,11 +284,71 @@
 
 </footer>
 
+
+<!-- MODAL KONFIRMASI -->
+<div class="verification-modal" id="paymentModal">
+
+    <div class="verification-modal-card">
+
+        <button class="modal-close" onclick="tutupModal()">
+            &times;
+        </button>
+
+        <div class="modal-icon" id="modalIcon">?</div>
+
+        <h2 id="modalTitle">Konfirmasi Pembayaran</h2>
+
+        <p id="modalMessage">
+            Apakah Anda yakin ingin memproses pembayaran ini?
+        </p>
+
+        <div class="modal-detail">
+
+            <div>
+                <span>Nomor Pesanan</span>
+                <strong id="modalNomor">-</strong>
+            </div>
+
+            <div>
+                <span>Total Pembayaran</span>
+                <strong id="modalTotal">-</strong>
+            </div>
+
+            <div>
+                <span>Status Baru</span>
+                <strong id="modalStatus">-</strong>
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button class="modal-cancel" onclick="tutupModal()">
+                Batal
+            </button>
+
+            <button class="modal-confirm" id="btnKonfirmasi"
+                onclick="konfirmasiPembayaran()">
+                Konfirmasi
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <!-- JAVASCRIPT -->
 <script>
-    let filterAktif = "Menunggu";
 
+    let filterAktif = "Menunggu";
+    let pembayaranDipilih = null;
+    let statusTujuan = "";
+
+    // FILTER STATUS PEMBAYARAN
     function filterPembayaran(status, tombol) {
+
         filterAktif = status;
 
         document.querySelectorAll(".verification-tab").forEach(btn => {
@@ -299,64 +356,182 @@
         });
 
         tombol.classList.add("active");
+
         tampilkanPembayaran();
     }
 
+
+    // MENAMPILKAN DATA PEMBAYARAN
     function tampilkanPembayaran() {
+
         const rows = document.querySelectorAll("#paymentBody tr");
+
         const keyword = document.getElementById("searchPayment")
             .value.toLowerCase();
 
         let jumlah = 0;
 
         rows.forEach(row => {
+
             const cocokStatus = row.dataset.status === filterAktif;
+
             const cocokCari = row.innerText.toLowerCase()
                 .includes(keyword);
 
             if (cocokStatus && cocokCari) {
+
                 row.style.display = "";
                 jumlah++;
+
             } else {
+
                 row.style.display = "none";
+
             }
+
+            // Tombol hanya tersedia pada pembayaran yang menunggu
+            const tombolAksi = row.querySelector(".verification-actions");
+
+            if (tombolAksi) {
+                tombolAksi.style.display =
+                    row.dataset.status === "Menunggu" ? "" : "none";
+            }
+
         });
 
         document.getElementById("emptyPayment").style.display =
             jumlah === 0 ? "block" : "none";
     }
 
+
+    // PENCARIAN PEMBAYARAN
     function cariPembayaran() {
         tampilkanPembayaran();
     }
 
+
+    // MEMBUKA MODAL
+    function bukaModal(button, status) {
+
+        const row = button.closest("tr");
+
+        pembayaranDipilih = row;
+        statusTujuan = status;
+
+        const nomor = row.cells[0].innerText;
+        const total = row.cells[2].innerText;
+
+        document.getElementById("modalNomor").innerText = nomor;
+        document.getElementById("modalTotal").innerText = total;
+        document.getElementById("modalStatus").innerText = status;
+
+        const modalIcon = document.getElementById("modalIcon");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalMessage = document.getElementById("modalMessage");
+        const btnKonfirmasi = document.getElementById("btnKonfirmasi");
+
+        if (status === "Terverifikasi") {
+
+            modalIcon.innerText = "✓";
+            modalIcon.className = "modal-icon success";
+
+            modalTitle.innerText = "Terima Pembayaran?";
+
+            modalMessage.innerText =
+                "Pastikan bukti pembayaran sudah sesuai sebelum menerima pembayaran ini.";
+
+            btnKonfirmasi.innerText = "Ya, Terima";
+            btnKonfirmasi.className = "modal-confirm success";
+
+        } else {
+
+            modalIcon.innerText = "!";
+            modalIcon.className = "modal-icon danger";
+
+            modalTitle.innerText = "Tolak Pembayaran?";
+
+            modalMessage.innerText =
+                "Apakah Anda yakin ingin menolak pembayaran ini?";
+
+            btnKonfirmasi.innerText = "Ya, Tolak";
+            btnKonfirmasi.className = "modal-confirm danger";
+
+        }
+
+        document.getElementById("paymentModal").classList.add("show");
+    }
+
+
+    // TOMBOL TERIMA
     function terimaPembayaran(button) {
-        const row = button.closest("tr");
-        const nomor = row.cells[0].innerText;
-
-        if (confirm("Terima pembayaran " + nomor + "?")) {
-            row.dataset.status = "Terverifikasi";
-            tampilkanPembayaran();
-            alert("Pembayaran berhasil diverifikasi!");
-        }
+        bukaModal(button, "Terverifikasi");
     }
 
+
+    // TOMBOL TOLAK
     function tolakPembayaran(button) {
-        const row = button.closest("tr");
-        const nomor = row.cells[0].innerText;
+        bukaModal(button, "Ditolak");
+    }
 
-        if (confirm("Tolak pembayaran " + nomor + "?")) {
-            row.dataset.status = "Ditolak";
-            tampilkanPembayaran();
-            alert("Pembayaran berhasil ditolak!");
+
+    // KONFIRMASI PEMBAYARAN
+    function konfirmasiPembayaran() {
+
+        if (!pembayaranDipilih) return;
+
+        pembayaranDipilih.dataset.status = statusTujuan;
+
+        tutupModal();
+
+        tampilkanPembayaran();
+    }
+
+
+    // MENUTUP MODAL
+    function tutupModal() {
+
+        document.getElementById("paymentModal").classList.remove("show");
+
+        pembayaranDipilih = null;
+        statusTujuan = "";
+    }
+
+
+    // KLIK DI LUAR MODAL
+    document.getElementById("paymentModal").addEventListener(
+        "click",
+        function(event) {
+
+            if (event.target === this) {
+                tutupModal();
+            }
+
         }
-    }
+    );
 
+
+    // TOMBOL ESC UNTUK MENUTUP MODAL
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            tutupModal();
+        }
+
+    });
+
+
+    // LIHAT BUKTI PEMBAYARAN
     function lihatBukti(element) {
-        alert("Bukti pembayaran belum dihubungkan dengan file gambar.");
+
+        // Bukti pembayaran belum terhubung dengan file gambar.
+        // Bagian ini dapat dikembangkan ketika data gambar tersedia.
+
     }
 
+
+    // TAMPILKAN DATA SAAT HALAMAN DIBUKA
     tampilkanPembayaran();
+
 </script>
 
 </body>
